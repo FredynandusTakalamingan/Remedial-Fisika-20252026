@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REMEDIAL FISIKA SMA NEGERI 2 BITUNG</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. ROOT VARIABLES & THEMES (BIRU TUA, BIRU MUDA, EMAS, PUTIH)
+           ========================================================================== */
+        :root {
+            --bg-primary: #0a192f;
+            --bg-secondary: #172a45;
+            --bg-card: #30b0c2a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-blue: #00b4d8;
+            --accent-gold: #fbbf24;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f0f4f8;
+            --bg-secondary: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --accent-blue: #0284c7;
+            --accent-gold: #d97706;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        /* ==========================================================================
+           2. GENERAL STYLES & RESET
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            transition: var(--transition);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Progress Bar Scroll */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-gold));
+            width: 0%;
+            z-index: 1000;
+            transition: width 0.1s ease;
+        }
+
+        /* Background Particle Animation Effect */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        /* Utility Components */
+        .btn {
+            background: linear-gradient(135deg, var(--accent-blue), #0077b6);
+            color: #ffffff;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 180, 216, 0.3);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 25px rgba(0, 180, 216, 0.5);
+            background: linear-gradient(135deg, #0077b6, var(--accent-blue));
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--accent-gold), #d97706);
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.3);
+        }
+
+        .btn-gold:hover {
+            box-shadow: 0 8px 25px rgba(251, 191, 36, 0.5);
+            background: linear-gradient(135deg, #d97706, var(--accent-gold));
+        }
+
+        /* Floating Controls (Theme Toggle & Scroll To Top) */
+        .floating-controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 99;
+        }
+
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--bg-secondary);
+            color: var(--text-main);
+            border: 2px solid var(--accent-blue);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .float-btn:hover {
+            transform: scale(1.1) rotate(15deg);
+            background-color: var(--accent-blue);
+            color: #fff;
+        }
+
+        #scroll-top-btn {
+            display: none; /* Muncul lewat JS */
+        }
+
+        /* Container Layouts */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Modern Card Concept */
+        .card {
+            background-color: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+        }
+
+        /* ==========================================================================
+           3. LOADING SCREEN
+           ========================================================================== */
+        #loading-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #0a192f;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(0, 180, 216, 0.2);
+            border-top: 5px solid var(--accent-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ==========================================================================
+           4. OPENING PAGE (FULLSCREEN HERO WITH ANIMATIONS)
+           ========================================================================== */
+        #opening-page {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #172a45 0%, #0a192f 100%);
+            z-index: 900;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        #opening-page.hide {
+            transform: translateY(-100%);
+        }
+
+        .animated-logo {
+            font-size: 5rem;
+            color: var(--accent-blue);
+            margin-bottom: 25px;
+            animation: atomPulse 3s ease-in-out infinite, rotateAtom 20s linear infinite;
+            text-shadow: 0 0 30px rgba(0, 180, 216, 0.6);
+        }
+
+        .opening-title-box {
+            animation: fadeInZoom 1.5s ease-out;
+        }
+
+        .opening-title-box h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #ffffff, var(--accent-blue), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .opening-title-box h2 {
+            font-size: 1.8rem;
+            color: #ffffff;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .opening-title-box p {
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+
+        .designer-tag {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+        
+        .designer-tag strong {
+            color: #ffffff;
+        }
+
+        @keyframes fadeInZoom {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes atomPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(0,180,216,0.4)); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 35px rgba(0,180,216,0.8)); }
+        }
+
+        /* ==========================================================================
+           5. MAIN INTERFACE & VIEWS CONTROL
+           ========================================================================== */
+        .page-view {
+            display: none; /* Dikontrol via JavaScript */
+            animation: slideUp 0.6s ease-out forwards;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header Navigation Styles */
+        .site-header {
+            background-color: var(--bg-secondary);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--accent-blue);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 80;
+        }
+
+        .header-content h1 {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .header-content p {
+            color: var(--accent-gold);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .nav-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        /* ==========================================================================
+           6. MENU UTAMA (HOME VIEW)
+           ========================================================================== */
+        .info-card {
+            border-left: 5px solid var(--accent-gold);
+            margin-bottom: 40px;
+        }
+
+        .info-card h3 {
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding-left: 5px;
+        }
+
+        .info-card li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 25px;
+            line-height: 1.6;
+        }
+
+        .info-card li::before {
+            content: "➔";
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+        }
+
+        .warning-box {
+            background-color: rgba(239, 68, 68, 0.1);
+            border: 1px solid #ef4444;
+            padding: 15px;
+            border-radius: 8px;
+            color: #fca5a5;
+            margin-top: 20px;
+            font-weight: 500;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        [data-theme="light"] .warning-box {
+            background-color: #fee2e2;
+            color: #b91c1c;
+        }
+
+        /* Countdown Timer Clock Grid */
+        .countdown-container {
+            margin: 35px 0;
+            text-align: center;
+        }
+
+        .countdown-title {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: var(--text-main);
+            letter-spacing: 1px;
+        }
+
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .timer-slot {
+            background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+            border: 2px solid var(--accent-blue);
+            padding: 15px 5px;
+            border-radius: 12px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .timer-num {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            display: block;
+        }
+
+        .timer-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        /* Big Navigation Grid Buttons */
+        .menu-selection-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .big-menu-card {
+            background-color: var(--bg-secondary);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            padding: 40px 30px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .big-menu-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-blue);
+            background: linear-gradient(145deg, var(--bg-secondary), rgba(0, 180, 216, 0.05));
+        }
+
+        .big-menu-card i {
+            font-size: 3.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .big-menu-card:hover i {
+            color: var(--accent-gold);
+            transform: scale(1.1);
+        }
+
+        .big-menu-card h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+           7. SOAL PAGES STYLES (MID & SEMESTER)
+           ========================================================================== */
+        .search-filter-wrapper {
+            background-color: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-box-container {
+            position: relative;
+            flex: 1;
+        }
+
+        .search-box-container i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 12px 12px 45px;
+            background-color: var(--bg-primary);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-main);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 10px rgba(0, 180, 216, 0.2);
+        }
+
+        /* Question Layout Dynamic Cards */
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .question-card {
+            border-top: 4px solid var(--accent-blue);
+        }
+
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+
+        [data-theme="light"] .q-header {
+            border-bottom-color: rgba(0,0,0,0.1);
+        }
+
+        .q-number {
+            background-color: var(--accent-blue);
+            color: white;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .q-topic {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .q-narrative {
+            font-size: 1rem;
+            line-height: 1.7;
+            text-align: justify;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .q-core-question {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background-color: rgba(0, 180, 216, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        /* No Results Found Message */
+        .no-results-msg {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* ==========================================================================
+           8. FOOTER
+           ========================================================================== */
+        footer {
+            background-color: var(--bg-secondary);
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        footer strong {
+            color: var(--text-main);
+        }
+
+        /* ==========================================================================
+           9. PRINT SPECIFIC STYLES (A4 Optimize)
+           ========================================================================== */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            #progress-bar, .floating-controls, .site-header, .nav-top-bar, 
+            .search-filter-wrapper, #opening-page, .btn, footer, #particle-canvas {
+                display: none !important;
+            }
+            .page-view {
+                display: block !important;
+            }
+            .container {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .card {
+                background: #ffffff !important;
+                border: 1px solid #000000 !important;
+                box-shadow: none !important;
+                margin-bottom: 20px !important;
+                page-break-inside: avoid;
+                color: #000000 !important;
+                padding: 15px !important;
+            }
+            .q-core-question {
+                background: #f1f5f9 !important;
+                color: #000000 !important;
+                border-left: 4px solid #000000 !important;
+            }
+            .q-topic {
+                color: #000000 !important;
+            }
+            .q-number {
+                background: #000000 !important;
+                color: #ffffff !important;
+            }
+            .print-title {
+                display: block !important;
+                text-align: center;
+                margin-bottom: 30px;
+                border-bottom: 2px solid #000;
+                padding-bottom: 10px;
+            }
+        }
+
+        .print-title {
+            display: none;
+        }
+
+        /* ==========================================================================
+           10. RESPONSIVE DESIGN (BREAKPOINTS)
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .opening-title-box h1 { font-size: 2rem; }
+            .opening-title-box h2 { font-size: 1.4rem; }
+            .opening-title-box p { font-size: 1rem; }
+            .menu-selection-grid { grid-template-columns: 1fr; gap: 15px; }
+            .timer-grid { gap: 8px; }
+            .timer-num { font-size: 1.6rem; }
+            .header-content h1 { font-size: 1.4rem; }
+            .floating-controls { bottom: 15px; right: 15px; }
+            .card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress-bar"></div>
+
+    <canvas id="particle-canvas"></canvas>
+
+    <div id="loading-screen">
+        <div class="spinner"></div>
+        <p style="letter-spacing: 2px; font-weight: 500;">MEMUAT INTEGRASI FISIKA...</p>
+    </div>
+
+    <div class="floating-controls">
+        <button class="float-btn" id="theme-toggle-btn" title="Ubah Tema Klaritas">
+            <i class="fas fa-moon"></i>
+        </button>
+        <button class="float-btn" id="scroll-top-btn" title="Kembali ke Puncak">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </div>
+
+    <section id="opening-page">
+        <div>
+            <i class="fas fa-atom animated-logo"></i>
+        </div>
+        <div class="opening-title-box">
+            <h1>REMEDIAL FISIKA</h1>
+            <h2>SMA NEGERI 2 BITUNG</h2>
+            <p>Tahun Pelajaran 2025/2026</p>
+            
+            <button class="btn btn-gold" id="enter-site-btn">
+                MASUK WEBSITE <i class="fas fa-sign-in-alt"></i>
+            </button>
+            
+            <div class="designer-tag">
+                Design by<br>
+                <strong>Fredynandus Takalamingan, S.Si</strong>
+            </div>
+        </div>
+    </section>
+
+    <header class="site-header">
+        <div class="header-content">
+            <h1>REMEDIAL FISIKA SMA NEGERI 2 BITUNG</h1>
+            <p>Tahun Pelajaran 2025/2026</p>
+        </div>
+    </header>
+
+    <main id="home-view" class="page-view container active">
+        <div class="card info-card">
+            <h3><i class="fas fa-bullhorn"></i> INFORMASI REMEDIAL FISIKA</h3>
+            <p style="margin-bottom: 15px; line-height: 1.6;">
+                Kepada seluruh siswa yang mengikuti remedial MID Semester dan/atau Ujian Semester Mata Pelajaran Fisika, harap memperhatikan ketentuan berikut:
+            </p>
+            <ul>
+                <li>Soal remedial terdiri atas 2 file soal yang telah dibagikan.</li>
+                <li>Jawaban dikerjakan pada kertas double folio secara tulis tangan.</li>
+                <li><strong>Wajib menuliskan:</strong> Nomor dan isi soal, Langkah-langkah penyelesaian secara lengkap dan sistematis, serta Jawaban akhir.</li>
+                <li>Hasil remedial dikumpulkan paling lambat: <strong>Selasa, 9 Juni 2026 pukul 09.00 WITA.</strong></li>
+            </ul>
+            <div class="warning-box">
+                <i class="fas fa-exclamation-triangle" style="margin-top: 3px;"></i>
+                <div>
+                    <strong>PERINGATAN KERAS:</strong> Setelah batas waktu tersebut berakhir tidak ada tambahan waktu maupun perpanjangan pengumpulan dengan alasan apa pun.
+                </div>
+            </div>
+
+            <div class="countdown-container">
+                <div class="countdown-title"><i class="far fa-clock"></i> SISA WAKTU PENGUMPULAN:</div>
+                <div class="timer-grid">
+                    <div class="timer-slot">
+                        <span class="timer-num" id="days">00</span>
+                        <span class="timer-label">Hari</span>
+                    </div>
+                    <div class="timer-slot">
+                        <span class="timer-num" id="hours">00</span>
+                        <span class="timer-label">Jam</span>
+                    </div>
+                    <div class="timer-slot">
+                        <span class="timer-num" id="minutes">00</span>
+                        <span class="timer-label">Menit</span>
+                    </div>
+                    <div class="timer-slot">
+                        <span class="timer-num" id="seconds">00</span>
+                        <span class="timer-label">Detik</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-selection-grid">
+            <div class="big-menu-card" id="go-mid-btn">
+                <i class="fas fa-file-alt"></i>
+                <h4>SOAL REMEDIAL MID SEMESTER</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Materi: Momen Gaya, Inersia, Kesetimbangan, Momentum Sudut (15 Soal HOTS)</p>
+            </div>
+            <div class="big-menu-card" id="go-semester-btn">
+                <i class="fas fa-graduation-cap"></i>
+                <h4>SOAL REMEDIAL UJIAN SEMESTER</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Materi: Hidrostatis, Pascal, Archimedes, Kontinuitas, Torricelli, Doppler (40 Soal HOTS)</p>
+            </div>
+        </div>
+    </main>
+
+    <main id="mid-view" class="page-view container">
+        <div class="print-title">
+            <h2>SOAL REMEDIAL MID SEMESTER FISIKA</h2>
+            <h3>SMA NEGERI 2 BITUNG - TP 2025/2026</h3>
+        </div>
+
+        <div class="nav-top-bar">
+            <button class="btn back-to-home-btn"><i class="fas fa-home"></i> HOME</button>
+            <button class="btn btn-gold print-page-btn"><i class="fas fa-print"></i> CETAK SOAL</button>
+        </div>
+
+        <h2 style="margin-bottom: 25px; border-left: 4px solid var(--accent-blue); padding-left: 10px;">Daftar Soal Essay MID Semester</h2>
+        
+        <div class="questions-list" id="mid-questions-container">
+            </div>
+    </main>
+
+    <main id="semester-view" class="page-view container">
+        <div class="print-title">
+            <h2>SOAL REMEDIAL UJIAN SEMESTER FISIKA</h2>
+            <h3>SMA NEGERI 2 BITUNG - TP 2025/2026</h3>
+        </div>
+
+        <div class="nav-top-bar">
+            <button class="btn back-to-home-btn"><i class="fas fa-home"></i> HOME</button>
+            <button class="btn btn-gold print-page-btn"><i class="fas fa-print"></i> CETAK SOAL</button>
+        </div>
+
+        <h2 style="margin-bottom: 25px; border-left: 4px solid var(--accent-blue); padding-left: 10px;">Daftar Soal Essay Ujian Semester</h2>
+
+        <div class="search-filter-wrapper">
+            <div class="search-box-container">
+                <i class="fas fa-search"></i>
+                <input type="text" class="search-input" id="search-input-field" placeholder="Cari nomor soal atau kata kunci materi...">
+            </div>
+        </div>
+        
+        <div class="questions-list" id="semester-questions-container">
+            </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Remedial Fisika SMA Negeri 2 Bitung<br>
+        <span style="font-size: 0.8rem; color: var(--accent-blue);">Developed by <strong>Fredynandus Takalamingan, S.Si</strong></span>
+    </footer>
+
+
+    <script>
+        /* ==========================================================================
+           A. DATABASE ARRAY SOAL - LEVEL HOTS (LITERASI & NUMERASI KONTEKSTUAL)
+           ========================================================================== */
+        
+        // 15 Soal MID Semester (Materi Momen Gaya s.d Hukum Kekekalan Momentum Sudut)
+        const midQuestionsDb = [
+            {
+                topic: "Momen Gaya (Torsi)",
+                narrative: "Pembangunan infrastruktur jembatan modern saat ini berkembang sangat pesat di wilayah Sulawesi Utara, khususnya akses penyeberangan di sekitar Selat Lembeh Bitung. Pada proses instalasi sebuah komponen gelagar baja jembatan balok tunggal, para insinyur Sipil menggunakan sistem derek (crane) hidrolik untuk menahan beban secara statis. Komponen gelagar homogen tersebut memiliki panjang total sebesar 8 meter dengan berat massanya mencapai 400 kg terdistribusi merata di sepanjang penampang baja. Gelagar diletakkan secara horizontal di atas dua tiang penyangga utama yang masing-masing diposisikan tepat pada ujung kiri gelagar (titik A) dan pada jarak 2 meter dari ujung kanan gelagar (titik B). Di ujung paling kanan gelagar (titik C), ditempatkan beban tambahan berupa mesin las portabel seberat 150 kg sebagai bagian dari operasional konstruksi.",
+                question: "Berdasarkan analisis mekanika rotasi, tentukan besarnya gaya normal penahan struktur yang dialami oleh tiang penyangga utama A dan tiang penyangga utama B agar sistem penyeberangan jembatan tetap berada dalam kondisi kesetimbangan rotasi statis sempurna! (Gunakan percepatan gravitasi g = 10 m/s²)"
+            },
+            {
+                topic: "Momen Gaya (Torsi)",
+                narrative: "Sistem mekanik derek pelabuhan kontainer di Pelabuhan Samudera Bitung memegang peranan krusial dalam menunjang efisiensi bongkar muat arus logistik internasional. Sebuah lengan derek pemuat petikemas dirancang menggunakan batang baja tangguh homogen dengan panjang efektif sebesar 6 meter dan bermassa 200 kg. Lengan derek tersebut dipasang pada engsel dinding pusat kontrol utama dan dipertahaman dalam posisi horizontal horizontal sempurna oleh seutas kabel baja baja sekunder. Kabel penahan tersebut dipasang membentuk sudut elevasi tepat sebesar 30° terhadap arah horizontal lengan derek pada titik 4,5 meter dari poros engsel. Pada ujung terluar lengan derek digantungkan beban peti kemas logistik komoditas ekspor perikanan seberat 800 kg.",
+                question: "Hitunglah besar tegangan tali kabel baja penahan utama lengan derek tersebut serta tentukan pula resultan gaya engsel horizontal dan vertikal yang bekerja pada poros pusat kontrol agar sistem tidak mengalami kerusakan struktural!"
+            },
+            {
+                topic: "Momen Inersia",
+                narrative: "Dalam industri manufaktur modern otomotif, desain efisiensi sistem transmisi sangat bergantung pada ketepatan perhitungan momen inersia komponen roda gila (flywheel). Sebuah roda gila dikembangkan dalam bentuk silinder berongga komposit presisi tinggi yang memiliki jari-jari dalam sebesar 20 cm dan jari-jari luar berukuran 40 cm. Roda gila silinder komposit tersebut diproduksi menggunakan material paduan logam baru berdensitas tinggi dengan total massa keseluruhan roda gila adalah 50 kg. Komponen ini dirancang untuk dapat berputar secara bebas pada poros sumbu simetri longitudinal melewati pusat massanya. Insinyur mekanik perlu memastikan nilai distribusi massa komponen ini akurat demi meminimalkan getaran mekanis saat mesin beroperasi pada rotasi tinggi.",
+                question: "Berapakah nilai momen inersia dari roda gila silinder berongga komposit tersebut saat berputar melintasi sumbu poros pusatnya? Jika roda gila dipercepat dari keadaan diam hingga mencapai kecepatan sudut 120 rad/s dalam durasi waktu 5 detik, hitung pula torsi konstan yang dibutuhkan!"
+            },
+            {
+                topic: "Momen Inersia",
+                narrative: "Sebuah eksperimen fisika lanjutan di laboratorium mekanika SMA Negeri 2 Bitung menggunakan alat peraga perputaran objek tegar untuk menguji teorema sumbu sejajar. Alat uji terdiri atas sebuah batang tipis homogen berpenampang seragam dengan massa total batang dinilai sebesar 3 kg dan panjang bentangan 2 meter. Pada kondisi awal standar, momen inersia batang tipis yang berputar melalui pusat massanya diketahui bernilai 1/12 ML². Namun, dalam modifikasi eksperimen kali ini, poros rotasi digeser menjauh dari pusat massa menuju sebuah titik baru yang berjarak 40 cm dari salah satu ujung batang tersebut. Siswa diminta menganalisis perubahan hambatan rotasi akibat pergeseran poros sumbu putar ini.",
+                question: "Gunakan Teorema Sumbu Sejajar (Parallel Axis Theorem) untuk menghitung besarnya nilai momen inersia batang tipis homogen tersebut terhadap poros baru yang telah digeser dalam eksperimen modifikasi laboratorium ini!"
+            },
+            {
+                topic: "Kesetimbangan Benda Tegar",
+                narrative: "Aktivitas perawatan fasilitas gedung sekolah SMA Negeri 2 Bitung memerlukan penggunaan tangga portabel untuk membetulkan instalasi jaringan lampu aula. Sebuah tangga homogen dengan panjang bentangan 5 meter dan bermassa 20 kg disandarkan pada dinding tembok vertikal gedung yang licin tanpa gesekan. Ujung bawah tangga bertumpu pada lantai horizontal lantai kasar pada jarak horizontal 3 meter dari dinding vertikal gedung. Seorang petugas kebersihan sekolah yang memiliki massa tubuh sebesar 60 kg menaiki tangga tersebut secara perlahan untuk menjangkau lampu. Petugas tersebut berhasil memanjat sepanjang tangga hingga mencapai jarak 4 meter dari ujung bawah tangga sebelum tangga tepat diramalkan akan mulai tergelincir.",
+                question: "Lakukan analisis gaya-gaya penyusun kesetimbangan statis benda tegar, kemudian hitunglah koefisien gesek statis minimum antara ujung bawah tangga dengan permukaan lantai kasar sekolah tersebut agar tangga tetap aman dipijak!"
+            },
+            {
+                topic: "Kesetimbangan Benda Tegar",
+                narrative: "Sebuah papan reklame digital pengumuman kelulusan siswa dipasang di area gerbang utama sekolah dengan memanfaatkan sistem kesetimbangan mekanis tali. Papan reklame tersebut memiliki massa total 40 kg dengan panjang bentangan horisontal papan sebesar 3 meter terbuat dari papan kayu solid homogen. Papan dipasang pada dinding kokoh dengan sambungan engsel bebas hambatan di ujung kiri papan (titik P). Untuk menahan beban papan agar tidak terjatuh, seutas kawat baja dipasang menghubungkan ujung kanan papan (titik Q) menuju dinding atas dengan sudut kemiringan kawat sebesar 53° (sin 53° = 0,8).",
+                question: "Hitunglah besar gaya tegangan kawat kawat baja pengikat reklame digital tersebut serta tentukan arah dan besar komponen gaya reaksi (gaya horizontal dan vertikal) yang diberikan oleh engsel dinding P terhadap papan!"
+            },
+            {
+                topic: "Momentum Sudut",
+                narrative: "Sebuah wahana komidi putar taman bermain di area rekreasi pantai Bitung berputar secara konstan terhadap poros vertikal tengahnya dengan kecepatan sudut awal 2 rad/s. Wahana komidi putar ini memiliki bentuk menyerupai piringan cakram datar homogen raksasa dengan massa total 300 kg dan jari-jari lingkaran luar 4 meter. Dua orang anak yang masing-masing memiliki massa tubuh sama sebesar 50 kg pada mulanya berdiri diam tepat di pusat poros putaran piringan. Ketika piringan sedang berputar stabil, kedua anak tersebut secara bersamaan berjalan keluar searah radial menuju pinggiran terluar cakram.",
+                question: "Tentukan besarnya nilai momentum sudut awal total sistem wahana tersebut dan hitunglah kecepatan sudut akhir komidi putar ketika kedua anak telah sampai dan berdiri diam di pinggiran terluar cakram wahana tersebut!"
+            },
+            {
+                topic: "Momentum Sudut",
+                narrative: "Sistem kopling mekanis pada mesin pembangkit listrik tenaga surya sekolah menggunakan mekanisme penggabungan dua piringan berputar untuk mentransfer daya. Piringan pertama memiliki momen inersia sebesar 4 kg·m² dan sedang berputar searah jarum jam dengan kecepatan sudut tinggi sebesar 50 rad/s pada poros tanpa gesekan. Piringan kedua yang memiliki karakteristik momen inersia sebesar 6 kg·m² pada awalnya berada dalam kondisi diam mati pada poros putar yang sama. Kedua piringan tersebut kemudian dikopel secara aksial sehingga bergesekan dan akhirnya berputar bersama-sama membentuk satu kesatuan sistem mekanik tunggal.",
+                question: "Berapakah kecepatan sudut gabungan kedua piringan setelah mengalami proses pengopelan kopling mekanis? Hitung pula besarnya energi kinetik rotasi awal total dan energi kinetik rotasi akhir total sistem yang hilang dalam bentuk kalor gesekan!"
+            },
+            {
+                topic: "Hukum Kekekalan Momentum Sudut",
+                narrative: "Seorang atlet seluncur es (figure skater) sedang melakukan atraksi putaran spektakuler di atas lapangan es halus yang minim gaya gesek luar. Pada fase awal gerakannya, atlet tersebut merentangkan kedua lengan dan salah satu kakinya menjauh dari tubuh, sehingga momen inersia total dirinya bernilai 3,5 kg·m², dan ia berputar dengan kecepatan konstan sebesar 2 putaran/sekon. Beberapa saat kemudian, untuk mempercepat laju putarannya, atlet tersebut menarik erat kedua lengan dan kakinya merapat masuk menuju sumbu pusat tubuhnya. Tindakan ini mengakibatkan konfigurasi geometris massa tubuhnya berubah drastis sehingga momen inersianya mengecil menjadi hanya sebesar 1,4 kg·m².",
+                question: "Berdasarkan prinsip Hukum Kekekalan Momentum Sudut, hitunglah kecepatan sudut putaran baru sang atlet dalam satuan putaran/sekon serta tentukan perbandingan perubahan energi kinetik rotasi total sebelum dan sesudah perubahan posisi lengan!"
+            },
+            {
+                topic: "Hukum Kekekalan Momentum Sudut",
+                narrative: "Eksperimen astrofisika skala kecil dirancang siswa kelas XII untuk menyimulasi fenomena menyusutnya sebuah bintang yang sekarat menjadi bintang kerdil putih berdensitas tinggi (proses supernova). Dalam model analogi ini, sebuah bola pejal homogen bermassa tetap M dan jari-jari awal R berputar pada porosnya dengan frekuensi putaran awal f0. Akibat kontraksi gaya gravitasi internal simulasi, bola tersebut menyusut secara merata di seluruh penampang volumenya hingga ukuran radiusnya mengecil menjadi 1/3 kali dari jari-jari semula R, dengan asumsi tidak ada massa bola yang terbuang ke lingkungan.",
+                question: "Analisis perubahan struktural momen inersia bola pejal tersebut, lalu hitunglah nilai frekuensi putaran baru bola pejal setelah mengalami penyusutan radikal menggunakan Hukum Kekekalan Momentum Sudut secara matematis!"
+            },
+            {
+                topic: "Dinamika Rotasi Gelinding",
+                narrative: "Uji coba balap objek menggelinding dilakukan di atas bidang miring laboratorium fisika untuk membuktikan pengaruh geometri benda terhadap percepatan linier. Sebuah bola pejal murni yang memiliki karakteristik massa 4 kg dan jari-jari penampang 10 cm dilepaskan tanpa kecepatan awal dari puncak bidang miring kasar. Bidang miring tersebut memiliki sudut kemiringan elevasi konstan sebesar 30° terhadap garis horizontal permukaan bumi dengan panjang lintasan miring total 7 meter. Bola dipastikan menggelinding murni tanpa slip (mengalami translasi sekaligus rotasi) akibat adanya gaya gesek statis penahan lintasan.",
+                question: "Hitunglah percepatan linier pusat massa bola pejal tersebut saat menuruni lintasan miring dan hitung pula kecepatan linier akhir bola tepat ketika menyentuh ujung dasar terbawah dari bidang miring tersebut! (g = 10 m/s²)"
+            },
+            {
+                topic: "Dinamika Rotasi Gelinding",
+                narrative: "Dalam sebuah kompetisi sains kreatif antar kelas di SMA Negeri 2 Bitung, sebuah silinder berongga tipis (seperti cincin) dilepaskan bersamaan dengan silinder pejal. Kedua benda memiliki massa M dan jari-jari R yang sama persis, dilepaskan dari ketinggian vertikal H = 3 meter pada bidang miring yang sama. Kedua benda bergerak menggelinding sempurna tanpa slip dari keadaan diam di puncak menuju dasar bidang miring. Siswa mencatat waktu tempuh dan menganalisis bahwa distribusi massa sangat mempengaruhi kecepatan linear translasi objek di ujung bawah.",
+                question: "Hitunglah kecepatan linier masing-masing objek (silinder berongga tipis dan silinder pejal) sesampainya di dasar bidang miring, kemudian tentukan objek manakah yang akan mencapai garis finish terlebih dahulu!"
+            },
+            {
+                topic: "Kesetimbangan Benda Tegar",
+                narrative: "Sistem katrol pejal berat digunakan dalam proyek rekonstruksi gudang logistik di dekat pelabuhan untuk menaikkan material bangunan ke lantai atas. Sebuah katrol berbentuk silinder pejal homogen bermassa 4 kg dan berjejari 20 cm dipasang pada poros tetap bebas gesekan. Seutas tali ringan tak bermassa dililitkan pada katrol tersebut, di mana ujung tali yang satu mengikat beban balok seberat 6 kg dan ujung tali lainnya mengikat beban balok kedua seberat 4 kg. Sistem beban katrol kemudian dilepaskan dari kondisi diam sehingga balok yang lebih berat bergerak turun menarik balok yang lebih ringan.",
+                question: "Gunakan analisis gabungan Hukum II Newton untuk gerak translasi beban dan gerak rotasi katrol untuk menghitung percepatan linier linier kedua balok serta hitung besar perbedaan tegangan tali pada kedua sisi katrol!"
+            },
+            {
+                topic: "Momen Gaya (Torsi)",
+                narrative: "Sebuah kunci torsi digunakan oleh teknisi otomotif di bengkel mitra prakerin sekolah untuk mengencangkan baut roda truk bermuatan besar. Baut roda tersebut memerlukan torsi pengencangan minimum sebesar 120 N·m agar terpasang aman dan tidak longgar saat berjalan. Teknisi menggunakan kunci pas pemanjang khusus yang memiliki panjang gagang efektif sepanjang 40 cm dari pusat baut. Karena posisi yang sempit, teknisi tersebut terpaksa menarik gagang kunci torsi dengan membentuk sudut kemiringan sebesar 60° terhadap lengan gagang kunci pas.",
+                question: "Berapakah gaya tarik minimum yang harus dikerahkan oleh teknisi tersebut pada ujung gagang kunci pas agar baut roda truk berhasil mencapai nilai torsi pengencangan standar yang diinginkan?"
+            },
+            {
+                topic: "Kesetimbangan Benda Tegar",
+                narrative: "Sebuah jembatan gantung mini di area taman botani sekolah didukung oleh dua tali penyangga vertikal di kedua ujung kiri dan kanan jembatan. Papan jembatan berupa balok kayu tebal homogen dengan berat massa 100 kg dan panjang total lintasan penyeberangan adalah 6 meter. Seorang siswa bermassa 50 kg berjalan menyeberangi jembatan tersebut bergerak dari ujung kiri menuju ujung kanan papan. Ketika siswa berada pada jarak 2 meter dari ujung kiri jembatan, distribusi pembebanan gaya internal jembatan berubah secara dinamis.",
+                question: "Hitunglah besar gaya tegangan tali penyangga kiri dan gaya tegangan tali penyangga kanan jembatan pada saat posisi siswa berada tepat di lokasi 2 meter dari ujung kiri papan tersebut!"
+            }
+        ];
+
+        // 40 Soal Ujian Semester (Distribusi Materi Terperinci Sesuai Spesifikasi)
+        const semesterQuestionsDb = [
+            // A. Tekanan Hidrostatis (8 Soal)
+            {
+                topic: "Tekanan Hidrostatis",
+                narrative: "Penelitian oseanografi di sekitar perairan laut dalam wilayah Bitung memerlukan eksplorasi menggunakan kapal selam nirawak (ROV). Kapal selam tersebut diturunkan hingga mencapai kedalaman operasional sebesar 350 meter di bawah permukaan air laut untuk memetakan terumbu karang. Diketahui kerapatan massa jenis air laut di wilayah tersebut konstan bernilai 1030 kg/m³ dan tekanan atmosfer udara luar di permukaan terpantau sebesar 1,01 x 10⁵ Pa. Kaca jendela kamera pengintai pada ROV tersebut dirancang berbentuk lingkaran dengan nilai radius penampang sebesar 10 cm.",
+                question: "Hitunglah tekanan hidrostatis murni yang dialami kapal selam, tekanan mutlak total pada kedalaman tersebut, serta besarnya gaya tegak lurus hidrostatik yang menekan kaca jendela kamera ROV!"
+            },
+            {
+                topic: "Tekanan Hidrostatis",
+                narrative: "Sebuah bendungan pembangkit listrik tenaga air mikrohidro dibangun di dekat pegunungan Kota Bitung untuk menyuplai energi ramah lingkungan. Dinding penahan air bendungan dirancang vertikal setinggi 12 meter dari dasar sungai, dengan ketinggian permukaan air waduk terisi penuh setinggi 10 meter. Massa jenis air sungai dianggap murni sebesar 1000 kg/m³ dan percepatan gravitasi bumi bernilai 10 m/s². Insinyur struktur harus menghitung distribusi tekanan air pada kedalaman yang berbeda demi mengantisipasi jebolnya dinding penahan bawah.",
+                question: "Berapakah besar tekanan hidrostatis yang dialami dinding bendungan pada titik tengah kedalaman (5 meter) dan pada titik dasar bendungan (10 meter) dari permukaan air?"
+            },
+            {
+                topic: "Tekanan Hidrostatis",
+                narrative: "Dalam sebuah eksperimen kimia-fisika terpadu, sebuah pipa kapiler U diisi dengan dua jenis cairan berbeda yang tidak saling bercampur (immiscible). Cairan pertama adalah air dengan massa jenis 1 g/cm³ dimasukkan pada kaki sebelah kiri, dan cairan kedua berupa minyak zaitun dimasukkan di kaki kanan. Setelah mencapai kondisi kesetimbangan statis baru, garis batas antara kedua cairan berada pada posisi stabil tertentu. Diketahui tinggi kolom minyak zaitun adalah 15 cm diukur dari garis batas, sedangkan perbedaan tinggi permukaan air pada kaki kiri dengan minyak pada kaki kanan adalah 3 cm.",
+                question: "Lakukan analisis persamaan kesetimbangan hidrostatis pada pipa U tersebut, kemudian hitunglah nilai massa jenis dari minyak zaitun tersebut dalam satuan g/cm³ dan kg/m³!"
+            },
+            {
+                topic: "Tekanan Hidrostatis",
+                narrative: "Sebuah akuarium silinder raksasa di pusat studi biota laut sekolah diisi penuh dengan air payau bermassa jenis 1020 kg/m³. Ketinggian total air dari dasar akuarium adalah 4 meter, dan tangki tersebut terbuka langsung terhadap udara luar bertekanan 1 atm (1,01 x 10⁵ Pa). Seekor ikan purba Coelacanth berenang santai pada posisi ketinggian 1,5 meter diukur ke atas dari dasar lantai akuarium tersebut.",
+                question: "Hitunglah kedalaman posisi berenang ikan tersebut diukur dari permukaan air atas, lalu tentukan tekanan hidrostatis dan tekanan total absolut yang dirasakan oleh tubuh ikan tersebut!"
+            },
+            {
+                topic: "Tekanan Hidrostatis",
+                narrative: "Sebuah tangki penyimpanan bahan bakar solar milik industri perikanan lokal berbentuk tabung tertutup rapat dengan tekanan udara di atas permukaan solar sebesar 1,2 x 10⁵ Pa. Ketinggian cairan solar di dalam tangki tersebut dipantau setinggi 6 meter dengan massa jenis solar terukur sebesar 850 kg/m³. Di bagian dinding bawah tangki terpasang katup penguras darurat berbentuk persegi dengan panjang sisi katup sebesar 5 cm.",
+                question: "Tentukan tekanan total di dasar tangki solar tersebut dan hitung besar gaya total yang harus ditahan oleh katup penguras agar solar tidak bocor keluar tangki!"
+            },
+            {
+                topic: "Tekanan Hidrostatis",
+                narrative: "Seorang penyelam tradisional di Selat Lembeh melakukan penyelaman tanpa alat bantu tabung oksigen untuk mencari kerang mutiara. Penyelam tersebut turun ke dalam air laut (ρ = 1025 kg/m³) hingga telinganya merasakan sakit yang luar biasa akibat batasan tekanan biologis. Rasa sakit tersebut muncul ketika tekanan hidrostatis murni yang diterima gendang telinga mencapai nilai 153.750 Pa.",
+                question: "Pada kedalaman berapakah penyelam tersebut berada saat merasakan ambang sakit telinga? Berapakah tekanan total yang diterima penyelam jika tekanan atmosfer bernilai 1,01 x 10⁵ Pa?"
+            },
+            {
+                topic: "Tekanan Hidrostatis",
+                narrative: "Uji kebocoran pipa bawah tanah dilakukan pada sistem distribusi air bersih sekolah menggunakan indikator manometer raksasa yang diisi air raksa (ρ = 13.600 kg/m³). Manometer dihubungkan ke pipa mendatar, dan terbaca perbedaan ketinggian raksa pada kedua kaki pipa manometer adalah sebesar 20 cm. Tekanan udara luar saat pengujian adalah 1,01 x 10⁵ Pa dan percepatan gravitasi bumi bernilai 9,8 m/s².",
+                question: "Berapakah tekanan absolut cairan di dalam pipa distribusi air bersih tersebut dalam satuan Pascal (Pa) berdasarkan interpretasi pembacaan beda tinggi raksa pada manometer?"
+            },
+            {
+                topic: "Tekanan Hidrostatis",
+                narrative: "Sebuah kapal kargo pengangkut barang bersandar di pelabuhan dan bagian lambung kapal tercelup ke dalam air laut sedalam 5 meter. Di bagian lambung kapal yang tercelup tersebut terdapat sebuah lubang kecil pipa pembuangan dengan luas penampang 10 cm² yang disumbat karet. Diketahui massa jenis air laut di dermaga pelabuhan Bitung adalah sebesar 1024 kg/m³.",
+                question: "Hitung besarnya tekanan hidrostatis air laut pada kedalaman lubang tersebut dan tentukan gaya gesek minimum yang harus dimiliki sumbat karet agar tidak jebol terdorong air!"
+            },
+
+            // B. Hukum Pascal (7 Soal)
+            {
+                topic: "Hukum Pascal",
+                narrative: "Sistem dongkrak hidrolik pembersih mobil di bengkel pencucian sekitar Bitung menggunakan prinsip transmisi tekanan fluida ruang tertutup. Dongkrak ini memiliki dua piston silinder, yaitu piston kecil berdiameter 4 cm dan piston besar berdiameter 32 cm. Sebuah mobil minibus bermassa 1600 kg dinaikkan di atas platform piston besar untuk dibersihkan bagian bawah sasisnya. Ruang dalam sistem dongkrak diisi penuh dengan minyak hidrolik khusus.",
+                question: "Berdasarkan Hukum Pascal, hitunglah besar gaya tekan minimum yang harus diberikan pada piston kecil agar mobil minibus tersebut dapat terangkat naik ke atas secara perlahan!"
+            },
+            {
+                topic: "Hukum Pascal",
+                narrative: "Sebuah mesin pres hidrolik di industri pengolahan kelapa kelapa sawit digunakan untuk memeras daging buah kelapa secara mekanis. Luas penampang piston penggerak kecil berukuran 20 cm² dihubungkan lewat pipa fluida ke piston penekan besar seluas 500 cm². Ketika tuas penggerak ditekan dengan gaya sebesar 400 N pada piston kecil, tekanan diteruskan secara merata ke segala arah menuju piston besar.",
+                question: "Berapakah besar gaya tekan yang dihasilkan oleh piston besar untuk memeras kelapa? Jika piston kecil ditekan turun sejauh 25 cm, berapakah kenaikan jarak yang dialami piston besar?"
+            },
+            {
+                topic: "Hukum Pascal",
+                narrative: "Sistem pengereman hidrolik sebuah sepeda motor sport bekerja berdasarkan pelipatgandaan gaya lewat media minyak rem cair. Piston master rem di bagian stang motor memiliki luas penampang sebesar 1,5 cm², sedangkan piston caliper rem di roda bawah memiliki luas 12 cm². Pengendara motor menarik tuas rem dengan gaya otot tangan sebesar 60 N untuk melakukan pengereman mendadak.",
+                question: "Hitung besarnya tekanan cairan minyak rem yang mengalir di dalam selang kabel rem dan berapakah gaya cengkram total yang dihasilkan caliper pada piringan cakram roda motor!"
+            },
+            {
+                topic: "Hukum Pascal",
+                narrative: "Dalam sebuah eksperimen laboratorium sekolah, sebuah alat peraga Hukum Pascal dirancang menggunakan dua buah suntikan medis yang saling terhubung. Suntikan pertama berkejari 1 cm dan suntikan kedua berjejari 3 cm, diisi penuh cairan air berwarna. Sebuah beban bermassa 1,8 kg diletakkan di atas piston suntikan kedua yang berukuran lebih besar.",
+                question: "Berapakah gaya minimum yang harus dikerahkan oleh jari tangan siswa pada piston suntikan pertama agar posisi beban pada suntikan kedua dapat ditahan seimbang?"
+            },
+            {
+                topic: "Hukum Pascal",
+                narrative: "Sebuah lift hidrolik di sebuah gudang pabrik semen dirancang untuk mengangkat beban material berat antar lantai bangunan. Perbandingan luas penampang silinder penekan kecil dengan silinder beban besar pada lift tersebut adalah 1 : 40. Jika generator motor listrik pada silinder kecil hanya mampu memberikan gaya dorong maksimum sebesar 500 N.",
+                question: "Berapakah massa maksimum beban material semen yang mampu diangkat oleh lift tersebut ke lantai atas? (Asumsikan sistem bekerja ideal tanpa gesekan, g = 10 m/s²)"
+            },
+            {
+                topic: "Hukum Pascal",
+                narrative: "Sebuah dongkrak hidrolik modular digunakan oleh tim SAR untuk mengangkat reruntuhan beton pasca bencana alam. Alat tersebut bekerja dengan tekanan minyak hidrolik internal maksimum yang aman sebesar 4 x 10⁶ Pa. Diketahui diameter piston besar bertugas mengangkat beban padat adalah sebesar 20 cm.",
+                question: "Hitung luas permukaan penampang piston besar tersebut dalam meter persegi dan tentukan berapa ton beban beton maksimum yang mampu diangkat oleh dongkrak hidrolik tersebut!"
+            },
+            {
+                topic: "Hukum Pascal",
+                narrative: "Sebuah sistem pengempa hidrolik kapasitor industri mengalami modifikasi teknis pada pipa penghubung fluidanya. Piston input berbentuk lingkaran berdiameter D1 diberi gaya f, menghasilkan gaya output pada piston besar berdiameter D2 sebesar F. Teknisi berencana mengganti diameter piston besar menjadi dua kali lipat dari diameter semula (2D2) untuk meningkatkan performa gaya.",
+                question: "Jika gaya input f yang diberikan dipertahankan tetap sama, tentukan perbandingan gaya output baru yang dihasilkan dibandingkan dengan gaya output F sebelum modifikasi!"
+            },
+
+            // C. Hukum Archimedes (7 Soal)
+            {
+                topic: "Hukum Archimedes",
+                narrative: "Sebuah kapal feri penyeberangan antar pulau di pelabuhan Bitung memiliki volume lambung kapal total sebesar 2000 m³. Ketika kapal kosong tanpa muatan barang, volume lambung kapal yang terbenam di dalam air laut (ρ = 1025 kg/m³) tercatat sebesar 800 m³. Kapal tersebut kemudian dimuati beberapa truk logistik sembako beserta ratusan penumpang menjelang keberangkatan.",
+                question: "Berapakah massa kosong kapal feri tersebut? Jika batas aman volume lambung kapal yang tercelup adalah 85% dari volume total, hitung massa muatan maksimum yang boleh ditambahkan!"
+            },
+            {
+                topic: "Hukum Archimedes",
+                narrative: "Sebuah bongkah es kutub berukuran raksasa terlepas dan hanyut mengapung di perairan laut utara dekat pulau Sulawesi. Diketahui massa jenis bongkah es tersebut adalah 900 kg/m³ dan massa jenis air laut di sekelilingnya terukur sebesar 1030 kg/m³. Tim patroli laut mengamati bagian puncak es yang menyembul di atas permukaan air laut untuk keamanan navigasi pelayaran.",
+                question: "Hitunglah persentase volume total bongkah es yang tersembunyi di bawah permukaan air laut serta tentukan volume total es jika volume yang menyembul ke atas adalah 130 m³!"
+            },
+            {
+                topic: "Hukum Archimedes",
+                narrative: "Dalam uji kualitas material logam di laboratorium fisika SMAN 2 Bitung, sebuah mahkota hiasan ditimbang menggunakan neraca pegas. Saat ditimbang di udara terbuka, jarum neraca menunjukkan angka berat massa mahkota sebesar 9,8 N. Namun, ketika mahkota tersebut dicelupkan seluruhnya ke dalam wadah berisi air bersih (ρ = 1000 kg/m³), beratnya turun menjadi 8,8 N.",
+                question: "Hitunglah besar gaya ke atas (gaya apung Archimedes) yang dialami mahkota, tentukan volume total mahkota tersebut, serta hitung massa jenis material penyusun mahkota tersebut!"
+            },
+            {
+                topic: "Hukum Archimedes",
+                narrative: "Sebuah balon udara promosi pariwisata Kota Bitung diisi dengan gas helium yang memiliki kerapatan massa jenis sebesar 0,18 kg/m³. Volume total balon udara saat mengembang sempurna adalah sebesar 500 m³. Diketahui massa jenis udara luar di lokasi penerbangan adalah 1,20 kg/m³ dan berat struktur kosong balon (kain dan keranjang) adalah sebesar 200 kg.",
+                question: "Hitung besarnya gaya apung atmosfer yang dialami balon udara dan tentukan massa beban penumpang maksimum yang dapat diangkut oleh balon tersebut agar bisa terangkat naik!"
+            },
+            {
+                topic: "Hukum Archimedes",
+                narrative: "Sebuah balok kayu homogen mengapung di atas permukaan air waduk dengan 2/5 bagian dari volume balok berada di atas permukaan air. Beberapa saat kemudian, petugas menambahkan minyak khusus (ρ = 800 kg/m³) ke atas permukaan air sehingga balok kayu kini berada dalam kondisi tercelup di air dan minyak.",
+                question: "Berapakah massa jenis balok kayu tersebut berdasarkan kondisi awal? Jika setelah diberi minyak 1/2 volume balok tercelup air, tentukan bagian volume yang tercelup dalam minyak!"
+            },
+            {
+                topic: "Hukum Archimedes",
+                narrative: "Sebuah bola besi berongga dirancang khusus untuk eksperimen hidrostatika dengan massa total 4 kg dan memiliki jari-jari luar sebesar 12 cm. Bola besi tersebut dimasukkan ke dalam sebuah kolam air tawar dalam kondisi bebas tanpa ikatan tali.",
+                question: "Hitunglah volume total bola besi tersebut berdasarkan radius luarnya (Volume Bola = 4/3 π r³, gunakan π = 3,14), lalu analisis apakah bola besi tersebut akan terapung, melayang, atau tenggelam di air!"
+            },
+            {
+                topic: "Hukum Archimedes",
+                narrative: "Sebuah kubus dari material plastik solid berukuran panjang sisi 10 cm dimasukkan ke dalam wadah berisi cairan gliserin bermassa jenis 1260 kg/m³. Ternyata, kubus tersebut terapung stabil dengan posisi tinggi bagian kubus yang muncul di atas permukaan gliserin setinggi 3 cm.",
+                question: "Hitung volume bagian kubus yang tercelup dalam gliserin dan tentukan besarnya gaya apung yang bekerja pada kubus serta hitung massa jenis dari plastik kubus tersebut!"
+            },
+
+            // D. Persamaan Kontinuitas (6 Soal)
+            {
+                topic: "Persamaan Kontinuitas",
+                narrative: "Sistem instalasi pipa distribusi air minum (PDAM) menuju perumahan penduduk di Bitung menggunakan pipa dengan diameter bervariasi. Pipa transmisi utama memiliki diameter dalam sebesar 20 cm dengan laju aliran air terdeteksi sebesar 2 m/s. Pipa tersebut kemudian tersambung dengan pipa sekunder yang menyempit menjadi berdiameter 10 cm untuk didistribusikan ke klaster rumah tangga.",
+                question: "Berdasarkan prinsip hukum kontinuitas aliran fluida ideal, hitunglah luas penampang kedua pipa tersebut dan berapakah laju kecepatan aliran air yang mengalir pada pipa sekunder yang menyempit?"
+            },
+            {
+                topic: "Persamaan Kontinuitas",
+                narrative: "Seorang siswa menyiram tanaman di taman sekolah menggunakan selang fleksibel berdiameter 2 cm yang terhubung ke keran air. Air mengalir keluar dari ujung selang dengan kelajuan konstan 1,5 m/s. Untuk menjangkau tanaman yang jaraknya cukup jauh, siswa tersebut memencet ujung selang dengan jarinya sehingga luas lubang keluar berkurang sebesar 60%.",
+                question: "Berapakah laju kecepatan semprotan air yang keluar dari ujung selang setelah lubangnya dipersempit oleh jari siswa tersebut? Hitung pula debit air yang mengalir dalam satuan liter/menit!"
+            },
+            {
+                topic: "Persamaan Kontinuitas",
+                narrative: "Sebuah pipa saluran drainase air hujan di area sekolah memiliki penampang berbentuk lingkaran dengan diameter 40 cm mengalirkan air penuh. Pipa drainase utama ini bercabang menjadi 4 buah pipa kecil yang memiliki ukuran diameter seragam yang sama masing-masing berdiameter 20 cm. Kecepatan aliran air pada pipa utama adalah sebesar 1 m/s.",
+                question: "Hitung besarnya debit aliran air pada pipa drainase utama dan tentukan laju kecepatan air yang mengalir di dalam masing-masing dari keempat pipa cabang kecil tersebut!"
+            },
+            {
+                topic: "Persamaan Kontinuitas",
+                narrative: "Sistem sirkulasi pendingin air pada mesin genset darurat sekolah mengalirkan cairan pendingin lewat pipa berluas penampang 25 cm². Fluida pendingin mengalir stabil mengisi penuh pipa dengan volume total cairan yang lewat adalah 150 liter dalam waktu operasional selama 5 menit.",
+                question: "Berapakah nilai debit aliran fluida pendingin tersebut dalam satuan SI (m³/s)? Hitung pula kelajuan linier aliran fluida tersebut saat melewati pipa pendingin!"
+            },
+            {
+                topic: "Persamaan Kontinuitas",
+                narrative: "Sebuah pipa air horisontal memiliki dua bagian penampang yang berbeda, penampang besar berluas A1 = 40 cm² dan penampang kecil berluas A2. Diketahui laju air pada penampang besar adalah 3 m/s. Insinyur menginginkan agar pada penampang kecil air dapat memancar keluar dengan kecepatan tinggi mencapai 12 m/s.",
+                question: "Berapakah luas penampang kecil A2 yang harus dirancang agar target kecepatan air tercapai? Berapakah volume air total yang keluar dari pipa tersebut selama 10 detik?"
+            },
+            {
+                topic: "Persamaan Kontinuitas",
+                narrative: "Aliran darah di dalam pembuluh arteri besar manusia memiliki kelajuan rata-rata sebesar 0,3 m/s melewati radius pembuluh darah sebesar 0,8 cm. Pembuluh arteri ini kemudian bercabang-cabang menjadi ribuan pembuluh kapiler kecil yang sangat halus. Diketahui luas penampang total gabungan dari seluruh pembuluh kapiler tersebut adalah 2000 cm².",
+                question: "Hitung debit total aliran darah yang dipompa melewati pembuluh arteri besar tersebut, kemudian hitung kelajuan rata-rata aliran darah saat melewati pembuluh-pembuluh kapiler!"
+            },
+
+            // E. Persamaan Torricelli (6 Soal)
+            {
+                topic: "Persamaan Torricelli",
+                narrative: "Sebuah tangki penampung air (toren) berukuran besar diletakkan di atap gedung laboratorium SMA Negeri 2 Bitung untuk keperluan praktikum. Ketinggian permukaan air di dalam tangki adalah 3,2 meter dari dasar atap beton. Akibat korosi material, timbul sebuah lubang kebocoran kecil pada dinding tangki yang terletak pada jarak 1,2 meter di atas dasar atap beton gedung. Tangki terbuka ke atmosfer atas.",
+                question: "Menggunakan Teorema Torricelli, hitunglah kecepatan semburan air yang keluar pertama kali dari lubang bocor tersebut, waktu yang dibutuhkan air untuk menyentuh lantai, serta jarak horizontal maksimum semburan air!"
+            },
+            {
+                topic: "Persamaan Torricelli",
+                narrative: "Sebuah tangki silinder penyimpan air bersih terbuat dari bahan fiber diletakkan di tanah terbuka dengan tinggi air di dalamnya adalah 5 meter. Sebuah lubang kecil dipasang keran pembuangan berada tepat pada ketinggian 0,5 meter dihitung dari alas bawah tangki. Keran pembuangan tersebut kemudian dibuka penuh oleh petugas taman.",
+                question: "Berapakah kecepatan aliran air awal yang memancar keluar dari keran tersebut? Jika luas lubang keran adalah 2 cm², hitung debit air awal yang memancar keluar! (g = 10 m/s²)"
+            },
+            {
+                topic: "Persamaan Torricelli",
+                narrative: "Dalam sebuah eksperimen mandiri, siswa mengukur pancaran air dari tangki bocor yang diletakkan di atas meja setinggi 1 meter. Lubang bocor berada tepat di dasar tangki, dan permukaan air di dalam tangki dipertahankan konstan setinggi 80 cm dari dasar tangki tersebut. Siswa meletakkan wadah penampung di lantai laboratorium.",
+                question: "Berapakah kecepatan horizontal pancaran air saat keluar dari lubang dasar tangki dan pada jarak horizontal berapakah dari kaki meja wadah penampung harus diletakkan agar air tepat masuk?"
+            },
+            {
+                topic: "Persamaan Torricelli",
+                narrative: "Sebuah tangki industri pengolahan minyak kelapa kelapa bocor pada dinding sampingnya. Semburan cairan minyak memancar secara horizontal dan mendarat di lantai pada jarak horizontal 4 meter dari kaki dinding tangki. Diketahui posisi lubang kebocoran tersebut berada pada ketinggian vertikal 1,25 meter di atas lantai.",
+                question: "Hitunglah durasi waktu lamanya butiran minyak melayang di udara sebelum menyentuh lantai, berapakah kecepatan awal semburan minyak, serta hitung tinggi permukaan minyak dari lubang bocor!"
+            },
+            {
+                topic: "Persamaan Torricelli",
+                narrative: "Sebuah wadah penampungan cairan kimia memiliki lubang bocor kecil di bagian dinding sampingnya sehingga air memancar keluar dengan kelajuan 6 m/s. Diketahui percepatan gravitasi bumi di daerah tersebut diukur presisi sebesar 9,8 m/s². Wadah dalam kondisi terbuka ke udara luar.",
+                question: "Hitunglah jarak vertikal posisi lubang kebocoran tersebut dihitung ke bawah dari batas permukaan atas cairan kimia yang berada di dalam wadah penampungan tersebut!"
+            },
+            {
+                topic: "Persamaan Torricelli",
+                narrative: "Sebuah tangki air memiliki lubang kebocoran pada ketinggian h dari lantai dasar. Air memancar dari lubang tersebut dan mencapai tanah pada jarak mendatar yang sama dengan ketinggian air di atas lubang kebocoran tersebut (H - h). Jika tinggi total tangki berisi air adalah 4 meter.",
+                question: "Lakukan analisis matematis persamaan gerak parabola dan Torricelli untuk menentukan pada ketinggian berapa meter lubang kebocoran tersebut berada dari lantai dasar wadah!"
+            },
+
+            // F. Efek Doppler (6 Soal)
+            {
+                topic: "Efek Doppler",
+                narrative: "Sebuah mobil ambulans RSUD Bitung bergerak cepat membunyikan sirine dengan frekuensi konstan 720 Hz untuk mengantarkan pasien darurat. Ambulans melaju dengan kecepatan 20 m/s menyusuri jalan raya lurus menuju ke arah pasar kota. Pada saat yang sama, seorang siswa SMA Negeri 2 Bitung sedang mengendarai sepeda motor dengan kecepatan 10 m/s bergerak saling mendekati ambulans tersebut dari arah berlawanan. Cepat rambat bunyi di udara saat itu adalah 340 m/s.",
+                question: "Berdasarkan formulasi Efek Doppler gelombang bunyi, hitunglah frekuensi sirine ambulans yang didengar oleh siswa tersebut saat kedua kendaraan bergerak saling mendekat, dan setelah keduanya saling melewati (menjauh)!"
+            },
+            {
+                topic: "Efek Doppler",
+                narrative: "Sebuah mobil patroli kepolisian Kota Bitung mengejar mobil pelaku kejahatan di jalan protokol lurus. Mobil polisi bergerak dengan kelajuan 30 m/s sambil membunyikan sirine berfrekuensi 900 Hz. Mobil pelaku kejahatan di depannya melarikan diri dengan kelajuan tinggi sebesar 25 m/s searah dengan mobil polisi. Laju bunyi di udara normal adalah 340 m/s.",
+                question: "Berapakah frekuensi bunyi sirine mobil polisi yang terdeteksi mendenging oleh telinga pelaku kejahatan di dalam mobilnya selama aksi pengejaran berlangsung?"
+            },
+            {
+                topic: "Efek Doppler",
+                narrative: "Sebuah kereta api pengangkut barang melintasi perlintasan sebidang dengan kecepatan konstan 40 m/s sambil membunyikan klakson (whistle) berfrekuensi 600 Hz. Seorang petugas penjaga perlintasan berdiri diam di pos jaga kereta saat lokomotif melintas mendekat kemudian menjauhinya. Cepat rambat gelombang bunyi di udara sekitar rel adalah 340 m/s.",
+                question: "Hitunglah perbedaan (selisih) frekuensi klakson kereta api yang didengar oleh petugas penjaga pos saat kereta bergerak mendekati pos dibandingkan dengan saat kereta sudah bergerak menjauhi pos!"
+            },
+            {
+                topic: "Efek Doppler",
+                narrative: "Seorang pengamat berdiri diam di tepi jalan raya utama Bitung mendengar bunyi klakson dari sebuah mobil bus pariwisata yang sedang melintas. Ketika bus bergerak mendekat, pengamat mendengar frekuensi klakson sebesar 440 Hz. Namun, setelah bus melewati pengamat dan bergerak menjauh, frekuensi terdengar turun menjadi 360 Hz. Laju bunyi di udara adalah 340 m/s.",
+                question: "Analisis hubungan perbandingan frekuensi Efek Doppler tersebut, kemudian hitunglah kelajuan bus pariwisata saat berkendara dan tentukan frekuensi asli klakson bus saat diam!"
+            },
+            {
+                topic: "Efek Doppler",
+                narrative: "Sebuah sirine menara pabrik pengolahan ikan berbunyi dengan frekuensi tinggi 800 Hz sebagai tanda pergantian giliran kerja karyawan. Seorang pengendara motor bergerak menjauhi menara pabrik tersebut dengan kecepatan konstan menelusuri jalan lurus. Pengendara tersebut mencatat bahwa frekuensi sirine yang ia dengar adalah sebesar 750 Hz. Diketahui cepat rambat bunyi di udara adalah 340 m/s.",
+                question: "Berapakah laju kecepatan sepeda motor yang dikendarai oleh orang tersebut saat bergerak menjauhi menara pabrik pengolahan ikan?"
+            },
+            {
+                topic: "Efek Doppler",
+                narrative: "Sebuah pesawat tempur latih TNI AU terbang rendah melintasi pangkalan udara dengan kelajuan subsonik 50 m/s mengeluarkan bunyi mesin berfrekuensi 1200 Hz. Seorang teknisi radar di darat bergerak mengendarai mobil dinas dengan kelajuan 20 m/s bergerak searah mengejar arah terbang pesawat dari belakang. Laju bunyi udara setempat adalah 330 m/s.",
+                question: "Hitunglah frekuensi gelombang bunyi mesin pesawat tempur yang tertangkap dan didengar oleh teknisi radar di dalam mobil dinasnya tersebut!"
+            }
+        ];
+
+        /* ==========================================================================
+           B. ENGINE APLIKASI - INTERAKSI, ANIMASI & LOGIKA SISTEM (VANILLA JS)
+           ========================================================================== */
+        
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // Inisialisasi Elemen DOM Utama
+            const loadingScreen = document.getElementById("loading-screen");
+            const openingPage = document.getElementById("opening-page");
+            const enterSiteBtn = document.getElementById("enter-site-btn");
+            const themeToggleBtn = document.getElementById("theme-toggle-btn");
+            const scrollTopBtn = document.getElementById("scroll-top-btn");
+            const progressBar = document.getElementById("progress-bar");
+            const searchInputField = document.getElementById("search-input-field");
+
+            // Navigasi View Views
+            const homeView = document.getElementById("home-view");
+            const midView = document.getElementById("mid-view");
+            const semesterView = document.getElementById("semester-view");
+
+            const goMidBtn = document.getElementById("go-mid-btn");
+            const goSemesterBtn = document.getElementById("go-semester-btn");
+            const backToHomeBtns = document.querySelectorAll(".back-to-home-btn");
+            const printPageBtns = document.querySelectorAll(".print-page-btn");
+
+            // Container Render Soal
+            const midContainer = document.getElementById("mid-questions-container");
+            const semesterContainer = document.getElementById("semester-questions-container");
+
+            /* --- 1. Loading Screen Handler --- */
+            setTimeout(() => {
+                loadingScreen.style.opacity = "0";
+                setTimeout(() => loadingScreen.style.display = "none", 500);
+            }, 1200);
+
+            /* --- 2. Particle Animation Background Canvas Engine --- */
+            const canvas = document.getElementById("particle-canvas");
+            const ctx = canvas.getContext("2d");
+            let particlesArray = [];
+            
+            // Simbol & Rumus Fisika untuk dimasukkan sebagai representasi visual partikel
+            const physicsSymbols = ["τ=Iα", "L=Iω", "P=ρgh", "F=P.A", "f'=(v±vp)/(v±vs)f", "Q=A.v", "v=√2gh", "F=ρgV", "Atom", "e⁻", "λ", "Ω", "ΣF=0"];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener("resize", resizeCanvas);
+            resizeCanvas();
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 12 + 10;
+                    this.speedX = Math.random() * 0.6 - 0.3;
+                    this.speedY = Math.random() * 0.6 - 0.3;
+                    this.text = physicsSymbols[Math.floor(Math.random() * physicsSymbols.length)];
+                    this.opacity = Math.random() * 0.5 + 0.1;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+                }
+                draw() {
+                    ctx.fillStyle = document.body.getAttribute("data-theme") === "light" 
+                        ? `rgba(2, 132, 199, ${this.opacity})` 
+                        : `rgba(0, 180, 216, ${this.opacity})`;
+                    ctx.font = `${this.size}px Arial`;
+                    ctx.fillText(this.text, this.x, this.y);
+                }
+            }
+
+            function initParticles() {
+                particlesArray = [];
+                const totalParticles = window.innerWidth < 768 ? 25 : 60;
+                for (let i = 0; i < totalParticles; i++) {
+                    particlesArray.push(new Particle());
+                }
+            }
+            initParticles();
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particlesArray.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+
+            /* --- 3. View Router Mechanism --- */
+            enterSiteBtn.addEventListener("click", () => {
+                openingPage.classList.add("hide");
+                window.scrollTo(0, 0);
+            });
+
+            function switchView(targetView) {
+                [homeView, midView, semesterView].forEach(view => view.classList.remove("active"));
+                targetView.classList.add("active");
+                window.scrollTo(0, 0);
+                updateScrollEffects();
+            }
+
+            goMidBtn.addEventListener("click", () => switchView(midView));
+            goSemesterBtn.addEventListener("click", () => switchView(semesterView));
+            backToHomeBtns.forEach(btn => btn.addEventListener("click", () => switchView(homeView)));
+
+            /* --- 4. DOM Render System for Questions --- */
+            function renderQuestions(db, container) {
+                container.innerHTML = "";
+                db.forEach((item, index) => {
+                    const card = document.createElement("div");
+                    card.className = "card question-card";
+                    card.setAttribute("data-number", index + 1);
+                    card.setAttribute("data-topic", item.topic.toLowerCase());
+                    card.setAttribute("data-narrative", item.narrative.toLowerCase());
+
+                    card.innerHTML = `
+                        <div class="q-header">
+                            <span class="q-number">SOAL ${index + 1}</span>
+                            <span class="q-topic"><i class="fas fa-atom"></i> ${item.topic}</span>
+                        </div>
+                        <div class="q-narrative">${item.narrative}</div>
+                        <div class="q-core-question"><strong>PERTANYAAN ANALISIS:</strong><br>${item.question}</div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+
+            // Eksekusi Render dari Database ke Masing-masing Container Halaman
+            renderQuestions(midQuestionsDb, midContainer);
+            renderQuestions(semesterQuestionsDb, semesterContainer);
+
+            /* --- 5. Realtime Search / Filter Engine --- */
+            searchInputField.addEventListener("input", (e) => {
+                const query = e.target.value.toLowerCase().trim();
+                const cards = semesterContainer.querySelectorAll(".question-card");
+                let visibleCount = 0;
+
+                cards.forEach(card => {
+                    const num = card.getAttribute("data-number");
+                    const topic = card.getAttribute("data-topic");
+                    const narrative = card.getAttribute("data-narrative");
+
+                    if (num === query || topic.includes(query) || narrative.includes(query)) {
+                        card.style.display = "block";
+                        visibleCount++;
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+
+                // Tampilkan pesan jika soal tidak ditemukan
+                const existingMsg = semesterContainer.querySelector(".no-results-msg");
+                if (existingMsg) existingMsg.remove();
+
+                if (visibleCount === 0) {
+                    const noResults = document.createElement("div");
+                    noResults.className = "no-results-msg";
+                    noResults.innerHTML = `<i class="fas fa-search-minus" style="font-size: 2rem; margin-bottom: 10px; display:block;"></i> Soal dengan kata kunci atau nomor <strong>"${e.target.value}"</strong> tidak ditemukan.`;
+                    semesterContainer.appendChild(noResults);
+                }
+            });
+
+            /* --- 6. Countdown Precision Timer Engine --- */
+            // Target: 9 Juni 2026 pukul 09.00 WITA. (WITA adalah UTC+8)
+            const targetDate = new Date("June 9, 2026 09:00:00 GMT+0800").getTime();
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                if (distance < 0) {
+                    document.querySelector(".countdown-container").innerHTML = `
+                        <div style="background-color: #ef4444; color: white; padding: 15px; border-radius: 8px; font-weight: 600;">
+                            <i class="fas fa-clock"></i> BATAS WAKTU PENGUMPULAN TELAH BERAKHIR!
+                        </div>`;
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = String(days).padStart(2, '0');
+                document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+                document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+                document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+            }
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+
+            /* --- 7. Theme Control Toggle (Light / Dark Mode) --- */
+            themeToggleBtn.addEventListener("click", () => {
+                const currentTheme = document.body.getAttribute("data-theme");
+                if (currentTheme === "light") {
+                    document.body.removeAttribute("data-theme");
+                    themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
+                } else {
+                    document.body.setAttribute("data-theme", "light");
+                    themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+                }
+            });
+
+            /* --- 8. Print Window Trigger Control --- */
+            printPageBtns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    window.print();
+                });
+            });
+
+            /* --- 9. Scroll Effects (Progress Bar & Scroll To Top) --- */
+            function updateScrollEffects() {
+                const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+                
+                progressBar.style.width = scrolled + "%";
+
+                if (winScroll > 300) {
+                    scrollTopBtn.style.display = "flex";
+                } else {
+                    scrollTopBtn.style.display = "none";
+                }
+            }
+
+            window.addEventListener("scroll", updateScrollEffects);
+            scrollTopBtn.addEventListener("click", () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
